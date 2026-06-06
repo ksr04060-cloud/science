@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>신나는 중2 과학 - I. 물질의 구성</title>
+  <!-- Tailwind CSS CDN을 활용하여 모던하고 반응형인 UI를 기본적으로 구성합니다. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts에서 가독성이 좋고 귀여운 느낌의 폰트를 가져옵니다. -->
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* 전체 웹앱에 적용할 귀엽고 깔끔한 폰트 및 스타일 */
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #f0f7f4; /* 부드럽고 눈이 편안한 파스텔톤 연그린 */
+    }
+    .custom-title-font {
+      font-family: 'Nanum Pen Script', cursive;
+    }
+    /* 스크롤바 디자인 변경 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #eef2f3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #a3b899;
+      border-radius: 4px;
+    }
+    /* 빈칸 가리기 효과 (클릭하면 보이게 만듦) */
+    .blur-word {
+      background-color: #ffeaa7;
+      color: #ffeaa7;
+      border-radius: 4px;
+      padding: 2px 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+      border-bottom: 2px dashed #e17055;
+    }
+    .blur-word.revealed {
+      background-color: #ffbe76;
+      color: #2d3436;
+      border-bottom: 2px solid transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-12">
+
+  <!-- 헤더 영역 (귀여운 우주 & 과학 콘셉트) -->
+  <header class="bg-gradient-to-r from-teal-400 to-emerald-400 text-white shadow-md py-6 px-4 mb-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl sm:text-5xl font-bold custom-title-font tracking-wider mb-2">
+        🧪 중2 과학 완전 정복!
+      </h1>
+      <p class="text-sm sm:text-base opacity-90 font-medium">
+        대단원: I. 물질의 구성 (물질의 기본 성분 & 구성 입자)
+      </p>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-4xl mx-auto w-full px-4 flex-grow">
+    
+    <!-- 탭 메뉴 (Study Mode, Quiz Mode, Review Mode) -->
+    <div class="flex bg-white rounded-2xl shadow-sm p-1 mb-6 border border-teal-100">
+      <button onclick="switchTab('study')" id="tab-study" class="flex-1 py-3 text-center font-bold text-sm sm:text-base rounded-xl transition-all duration-300 bg-teal-500 text-white">
+        📖 핵심 요약 노트
+      </button>
+      <button onclick="switchTab('quiz')" id="tab-quiz" class="flex-1 py-3 text-center font-bold text-sm sm:text-base rounded-xl transition-all duration-300 text-gray-500 hover:text-teal-500">
+        ⚡ 퀴즈 챌린지
+      </button>
+      <button onclick="switchTab('review')" id="tab-review" class="flex-1 py-3 text-center font-bold text-sm sm:text-base rounded-xl transition-all duration-300 text-gray-500 hover:text-teal-500">
+        📝 오답 메모장
+      </button>
+    </div>
+
+    <!-- ==============================================
+         TAB 1: 핵심 요약 노트 (Study Mode)
+         ============================================== -->
+    <section id="content-study" class="space-y-6">
+      
+      <!-- 안내 상자 -->
+      <div class="bg-teal-50 border-l-4 border-teal-400 p-4 rounded-r-xl">
+        <p class="text-teal-800 text-sm sm:text-base font-medium">
+          💡 <strong>자기주도 꿀팁!</strong> 노란색 음영이 들어간 단어(<span class="bg-yellow-100 px-1 border-b border-dashed border-red-400">이렇게 생겼어요!</span>)를 클릭하면 숨겨져 있던 과학 개념이나 원소 기호가 짜잔! 하고 나타나요. 스스로 외웠는지 맞춰보세요!
+        </p>
+      </div>
+
+      <!-- 1. 물질의 기본 성분 -->
+      <article class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <h2 class="text-xl font-bold text-teal-700 mb-4 flex items-center border-b pb-2">
+          <span class="mr-2">🔬</span> 1. 물질의 기본 성분
+        </h2>
+        
+        <div class="space-y-4 text-gray-700 leading-relaxed text-sm sm:text-base">
+          <div>
+            <h3 class="font-bold text-teal-600 mb-1">① 원소</h3>
+            <p>
+              더 이상 다른 물질로 분해되지 않으며, 물질을 이루는 가장 기본적인 성분을 <span class="blur-word" onclick="toggleBlur(this)">원소</span>라고 해. 현재까지 알려진 원소는 약 110여 가지가 있고, 그중 수소, 산소 등은 자연에서 발견되었고 일부는 인공적으로 만들어졌어.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-teal-600 mb-1">② 원소를 확인하는 방법 (불꽃 반응)</h3>
+            <p>
+              일부 금속 원소나 금속 원소가 포함된 물질을 겉불꽃에 넣었을 때 특유의 불꽃색이 나타나는 현상이야.
+            </p>
+            <!-- 불꽃 반응 색깔 표 -->
+            <div class="overflow-x-auto my-3">
+              <table class="w-full text-left border-collapse border border-gray-100 rounded-lg overflow-hidden">
+                <thead>
+                  <tr class="bg-teal-50 text-teal-800">
+                    <th class="p-2 border border-gray-100">금속 원소</th>
+                    <th class="p-2 border border-gray-100">불꽃색</th>
+                    <th class="p-2 border border-gray-100">암기용 비법 팁! 🌟</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-2 border border-gray-100 font-semibold text-red-500">리튬 (Li)</td>
+                    <td class="p-2 border border-gray-100 font-bold text-red-500">빨간색</td>
+                    <td class="p-2 border border-gray-100 text-xs text-gray-500"><span class="blur-word" onclick="toggleBlur(this)">빨</span>리(리튬) 가자!</td>
+                  </tr>
+                  <tr class="bg-gray-50">
+                    <td class="p-2 border border-gray-100 font-semibold text-yellow-500">나트륨 (Na)</td>
+                    <td class="p-2 border border-gray-100 font-bold text-yellow-500">노란색</td>
+                    <td class="p-2 border border-gray-100 text-xs text-gray-500"><span class="blur-word" onclick="toggleBlur(this)">노</span>나(나트륨) 먹자!</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-gray-100 font-semibold text-orange-500">칼슘 (Ca)</td>
+                    <td class="p-2 border border-gray-100 font-bold text-orange-500">주황색</td>
+                    <td class="p-2 border border-gray-100 text-xs text-gray-500">칼칼한 <span class="blur-word" onclick="toggleBlur(this)">주</span>황 떡볶이! (칼슘-주황)</td>
+                  </tr>
+                  <tr class="bg-gray-50">
+                    <td class="p-2 border border-gray-100 font-semibold text-purple-500">칼륨 (K)</td>
+                    <td class="p-2 border border-gray-100 font-bold text-purple-500">보라색</td>
+                    <td class="p-2 border border-gray-100 text-xs text-gray-500">칼륨의 보라색 <span class="blur-word" onclick="toggleBlur(this)">칼보</span>라가 친다!</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-gray-100 font-semibold text-blue-500">구리 (Cu)</td>
+                    <td class="p-2 border border-gray-100 font-bold text-teal-600">청록색</td>
+                    <td class="p-2 border border-gray-100 text-xs text-gray-500">구리를 사려거든 <span class="blur-word" onclick="toggleBlur(this)">청록</span>색 돈을 내라! (구청)</td>
+                  </tr>
+                  <tr class="bg-gray-50">
+                    <td class="p-2 border border-gray-100 font-semibold text-red-700">스트론튬 (Sr)</td>
+                    <td class="p-2 border border-gray-100 font-bold text-red-600">빨간색</td>
+                    <td class="p-2 border border-gray-100 text-xs text-gray-500">리튬과 불꽃색이 같아서 <span class="blur-word" onclick="toggleBlur(this)">선스펙트럼</span>으로 구별해야 해!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div>
+            <h3 class="font-bold text-teal-600 mb-1">③ 선 스펙트럼</h3>
+            <p>
+              불꽃 반응에서 나오는 빛을 분광기로 관찰했을 때 나타나는 선 모양의 띠야. 불꽃색이 비슷한 금속 원소(예: 리튬과 스트론튬)도 선의 <span class="blur-word" onclick="toggleBlur(this)">위치, 개수, 굵기</span>가 서로 다르기 때문에 확실하게 구별할 수 있지!
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 물질의 구성 입자 -->
+      <article class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <h2 class="text-xl font-bold text-teal-700 mb-4 flex items-center border-b pb-2">
+          <span class="mr-2">⚛️</span> 2. 물질의 구성 입자 (원자, 분자, 이온)
+        </h2>
+
+        <div class="space-y-6 text-gray-700 leading-relaxed text-sm sm:text-base">
+          <!-- 원자 -->
+          <div class="bg-blue-50 p-4 rounded-xl">
+            <h3 class="font-bold text-blue-700 mb-2">① 원자 (Atom)</h3>
+            <p class="mb-2">물질을 이루는 가장 작은 <span class="blur-word" onclick="toggleBlur(this)">입자</span>야. 중심에 (+) 전하를 띤 <span class="blur-word" onclick="toggleBlur(this)">원자핵</span>이 있고, 그 주위에 (-) 전하를 띤 <span class="blur-word" onclick="toggleBlur(this)">전자</span>가 돌고 있어.</p>
+            <ul class="list-disc pl-5 space-y-1 text-sm text-gray-600">
+              <li>원자핵의 (+) 전하량과 전자의 총 (-) 전하량이 같아서 원자는 전체적으로 <strong class="text-blue-600">전기적 중성</strong>을 띠어.</li>
+              <li>원자의 크기는 매우 작아서 눈으로 볼 수 없어 모형을 사용해 나타내지.</li>
+            </ul>
+          </div>
+
+          <!-- 분자 -->
+          <div class="bg-indigo-50 p-4 rounded-xl">
+            <h3 class="font-bold text-indigo-700 mb-2">② 분자 (Molecule)</h3>
+            <p class="mb-2">독립된 입자로 존재하며, 물질의 <span class="blur-word" onclick="toggleBlur(this)">성질</span>을 나타내는 가장 작은 입자야. 원자들이 결합해서 만들어져.</p>
+            <ul class="list-disc pl-5 space-y-1 text-sm text-gray-600">
+              <li>만약 분자가 쪼개져서 원자가 되면 원래 물질의 <strong class="text-indigo-600">성질을 잃어버리게</strong> 돼!</li>
+              <li>중요한 분자식 꼭 암기하기: 물(<span class="blur-word" onclick="toggleBlur(this)">H₂O</span>), 이산화 탄소(<span class="blur-word" onclick="toggleBlur(this)">CO₂</span>), 산소(<span class="blur-word" onclick="toggleBlur(this)">O₂</span>), 메테인(<span class="blur-word" onclick="toggleBlur(this)">CH₄</span>).</li>
+            </ul>
+          </div>
+
+          <!-- 원소 기호와 이온 -->
+          <div class="bg-teal-50 p-4 rounded-xl">
+            <h3 class="font-bold text-teal-700 mb-2">③ 이온 (Ion)</h3>
+            <p class="mb-2">중성인 원자가 전자를 <strong class="text-teal-600">잃거나 얻어서</strong> 전하를 띠게 된 입자야.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+              <div class="bg-white p-3 rounded-lg border border-teal-100">
+                <span class="font-bold text-red-500">➕ 양이온</span>: 원자가 전자를 <span class="blur-word" onclick="toggleBlur(this)">잃어서</span> (+) 전하를 띰.
+                <p class="text-xs text-gray-500 mt-1">예: 나트륨 이온 (<span class="blur-word" onclick="toggleBlur(this)">Na⁺</span>), 구리 이온 (<span class="blur-word" onclick="toggleBlur(this)">Cu²⁺</span>)</p>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-teal-100">
+                <span class="font-bold text-blue-500">➖ 음이온</span>: 원자가 전자를 <span class="blur-word" onclick="toggleBlur(this)">얻어서</span> (-) 전하를 띰.
+                <p class="text-xs text-gray-500 mt-1">예: 염화 이온 (<span class="blur-word" onclick="toggleBlur(this)">Cl⁻</span>), 황산 이온 (<span class="blur-word" onclick="toggleBlur(this)">SO₄²⁻</span>)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ==============================================
+         TAB 2: 퀴즈 챌린지 (Quiz Mode)
+         ============================================== -->
+    <section id="content-quiz" class="hidden space-y-6">
+      
+      <!-- 인트로 스코어보드 -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-emerald-700">🏆 물질의 구성 퀴즈 챌린지!</h2>
+          <p class="text-xs sm:text-sm text-gray-500">배운 원소, 원자, 이온 지식을 멋지게 검증해 보자!</p>
+        </div>
+        <div class="text-center bg-emerald-50 px-6 py-2 rounded-xl border border-emerald-200">
+          <span class="text-xs text-emerald-700 font-bold uppercase tracking-wider block">현재 점수</span>
+          <span id="score-display" class="text-2xl font-black text-emerald-600">0 / 100</span>
+        </div>
+      </div>
+
+      <!-- 문제 컨테이너 -->
+      <div id="quiz-container" class="space-y-6">
+        <!-- JS에서 템플릿으로 문제를 동적으로 생성합니다. -->
+      </div>
+
+      <!-- 결과 확인 및 초기화 버튼 -->
+      <div class="text-center pt-4">
+        <button onclick="calculateScore()" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:from-emerald-600 hover:to-teal-600 transform transition active:scale-95">
+          🎯 최종 결과 확인하기
+        </button>
+      </div>
+
+      <!-- 최종 결과 리포트 (모달 형식 또는 영역 하단 노출) -->
+      <div id="quiz-result-card" class="hidden bg-yellow-50 border-2 border-yellow-300 p-6 rounded-2xl text-center shadow-md animate-bounce-short">
+        <h3 class="text-2xl font-bold text-yellow-800 mb-2" id="result-title">🎉 완벽하게 통과했습니다! 🎉</h3>
+        <p class="text-gray-700 mb-4" id="result-feedback">와우! 천재이시군요? 실력이 정말 대단해요!</p>
+        <button onclick="resetQuiz()" class="text-sm bg-white border border-yellow-400 text-yellow-700 hover:bg-yellow-100 font-bold px-4 py-2 rounded-lg">
+          🔄 다시 풀어보기
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ==============================================
+         TAB 3: 나만의 오답 노트 (Review Mode)
+         ============================================== -->
+    <section id="content-review" class="hidden space-y-6">
+      
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-100">
+        <h2 class="text-xl font-bold text-amber-700 mb-2 flex items-center">
+          <span class="mr-2">📝</span> 나만의 오답 및 개념 메모장
+        </h2>
+        <p class="text-sm text-gray-500 mb-4">
+          퀴즈를 풀고 헷갈렸던 내용이나 선생님이 중요하다고 하신 부분을 여기에 적어보세요. 적어둔 내용은 인터넷 브라우저를 종료해도 사라지지 않아요!
+        </p>
+
+        <!-- 메모 입력 폼 -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-500 mb-1">과목 또는 키워드 (예: 나트륨 불꽃반응, 이온 기호 등)</label>
+            <input type="text" id="memo-title" placeholder="예: 구리 이온 기호" class="w-full p-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-500 mb-1">핵심 요약 메모 내용</label>
+            <textarea id="memo-content" rows="3" placeholder="구리 이온은 Cu²⁺ 이며, 수용액은 푸른색을 띠고 불꽃반응은 청록색이다!" class="w-full p-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm"></textarea>
+          </div>
+          <button onclick="addMemo()" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow-sm transition-all text-sm">
+            ➕ 메모 추가하기
+          </button>
+        </div>
+      </div>
+
+      <!-- 실시간 오답 및 수동 추가 리스트 -->
+      <div class="space-y-3">
+        <h3 class="text-lg font-bold text-gray-700 flex items-center justify-between">
+          <span>📌 저장된 오답/메모 리스트</span>
+          <button onclick="clearAllMemos()" class="text-xs text-red-500 hover:underline">전체 삭제</button>
+        </h3>
+        
+        <div id="memo-list" class="space-y-3">
+          <!-- 메모가 없을 때 노출되는 기본 플레이스홀더 -->
+          <div class="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-8 text-center text-gray-400" id="no-memo-msg">
+            등록된 오답이나 메모가 아직 없어요. 아래 퀴즈를 틀리거나 메모를 직접 적으면 이곳에 안전하게 저장됩니다!
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 푸터 영역 -->
+  <footer class="mt-12 text-center text-xs text-gray-400 max-w-4xl mx-auto px-4">
+    <hr class="border-gray-200 my-6">
+    <p>본 웹 콘텐츠는 중학교 2학년 과학(천재교과서 정대홍 저 기준) 교육용으로 제작되었습니다.</p>
+    <p class="mt-1">© 2026 과학 탐험대. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ==============================================
+       JAVASCRIPT 영역 (모든 동적 연산 제어)
+       ============================================== -->
+  <script>
+    /* ====================================
+       1. 공통 및 탭 화면 전환 로직
+       ==================================== */
+    function switchTab(tabId) {
+      // 탭 콘텐츠 영역 전체 숨김 처리
+      document.getElementById('content-study').classList.add('hidden');
+      document.getElementById('content-quiz').classList.add('hidden');
+      document.getElementById('content-review').classList.add('hidden');
+
+      // 선택한 탭 콘텐츠 노출
+      document.getElementById('content-' + tabId).classList.remove('hidden');
+
+      // 탭 버튼 스타일 원복 및 활성화 처리
+      const tabs = ['study', 'quiz', 'review'];
+      const activeColorClasses = ['bg-teal-500', 'text-white'];
+      const activeQuizClasses = ['bg-emerald-500', 'text-white'];
+      const activeReviewClasses = ['bg-amber-500', 'text-white'];
+
+      // 모든 탭 스타일 기본값으로 초기화
+      tabs.forEach(t => {
+        const tabBtn = document.getElementById('tab-' + t);
+        tabBtn.className = "flex-1 py-3 text-center font-bold text-sm sm:text-base rounded-xl transition-all duration-300 text-gray-500 hover:text-gray-700";
+      });
+
+      // 활성화된 탭 맞춤 색상 디자인 적용
+      const selectedTabBtn = document.getElementById('tab-' + tabId);
+      if (tabId === 'study') {
+        selectedTabBtn.classList.add('bg-teal-500', 'text-white');
+      } else if (tabId === 'quiz') {
+        selectedTabBtn.classList.add('bg-emerald-500', 'text-white');
+      } else if (tabId === 'review') {
+        selectedTabBtn.classList.add('bg-amber-500', 'text-white');
+        // 오답 메모장 로드
+        renderMemos();
+      }
+    }
+
+    /* ====================================
+       2. 탭 1 (핵심 요약) 빈칸 가리기 토글
+       ==================================== */
+    function toggleBlur(element) {
+      // 클릭 시 'revealed' 클래스를 붙였다 떼었다 함으로써 빈칸 정답 공개/숨김 처리
+      element.classList.toggle('revealed');
+    }
+
+
+    /* ====================================
+       3. 탭 2 (퀴즈 챌린지) 데이터 및 로직
+       ==================================== */
+    // 중2 과학 물질의 구성 단원 맞춤 퀴즈 데이터셋 (난이도 하 2, 중 2, 상 1)
+    const quizData = [
+      {
+        id: 1,
+        level: "하",
+        question: "다음 중 더 이상 다른 물질로 분해되지 않으며, 물질을 이루는 가장 기본적인 성분을 무엇이라고 할까요?",
+        choices: ["분자", "원소", "이온", "화합물"],
+        answer: 1, // 원소 (인덱스 기준 1)
+        explanation: "원소는 더 이상 다른 물질로 분해되지 않는 물질의 가장 기본적인 성분이야! 원자와는 성분적 관점이라는 점에서 구별된단다."
+      },
+      {
+        id: 2,
+        level: "하",
+        question: "겉불꽃에 나트륨(Na)을 넣었을 때 나타나는 불꽃 반응 색깔로 옳은 것은 무엇일까요?",
+        choices: ["빨간색", "노란색", "청록색", "보라색"],
+        answer: 1, // 노란색
+        explanation: "나트륨은 불꽃 반응에서 '노란색'을 띠어! 우리 '노나(나트륨) 먹자'로 외우기로 했던 꿀팁 기억나지?"
+      },
+      {
+        id: 3,
+        level: "중",
+        question: "다음 중 원자에 대한 설명으로 옳지 않은 것은 무엇일까요?",
+        choices: [
+          "원자의 중심에는 (+)전하를 띤 원자핵이 있다.",
+          "원자핵 주위에는 (-)전하를 띤 전자가 돌고 있다.",
+          "원자는 전체적으로 (+) 전하를 강하게 띤다.",
+          "원자의 종류에 따라 원자핵의 (+) 전하량이 다르다."
+        ],
+        answer: 2, // 3번째 보기 (원자는 전체적으로 전기적 중성)
+        explanation: "원자는 원자핵의 (+) 전하량과 전자의 총 (-) 전하량이 똑같기 때문에, 전체적으로 전기적인 '중성' 상태를 띠고 있어!"
+      },
+      {
+        id: 4,
+        level: "중",
+        question: "독립된 입자로 존재하며, 물질의 '성질'을 가지고 있는 가장 작은 입자를 무엇이라고 부르나요?",
+        choices: ["원자", "원소", "분자", "이온"],
+        answer: 2, // 분자
+        explanation: "물질의 성질을 갖는 가장 작은 입자는 '분자'야! 분자가 쪼개져 원자가 되면 더 이상 원래 물질의 고유한 성질을 가지지 않아."
+      },
+      {
+        id: 5,
+        level: "상",
+        question: "염소 원자(Cl)가 전자 1개를 얻어서 만들어진 '염화 이온'의 올바른 이온식 표현은 무엇일까요?",
+        choices: ["Cl⁺", "Cl⁻", "Cl²⁻", "ClO₃⁻"],
+        answer: 1, // Cl-
+        explanation: "염소 원자(Cl)는 전자를 '1개 얻어서' (-) 전하를 띠게 되므로 음이온인 Cl⁻(염화 이온)이 돼! 양이온이 될 때와 음이온이 될 때 전자의 이동을 잘 기억해 둬."
+      }
+    ];
+
+    // 퀴즈 렌더링 함수
+    function loadQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      quizData.forEach((q, index) => {
+        let levelBadgeColor = "bg-green-100 text-green-800";
+        if (q.level === "중") levelBadgeColor = "bg-orange-100 text-orange-800";
+        if (q.level === "상") levelBadgeColor = "bg-red-100 text-red-800";
+
+        const qBox = document.createElement('div');
+        qBox.className = "bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4";
+        qBox.id = `q-card-${index}`;
+        
+        qBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-bold text-gray-400">문제 0${index + 1}</span>
+            <span class="px-2 py-1 text-xs font-bold rounded ${levelBadgeColor}">난이도: ${q.level}</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-gray-800">${q.question}</h3>
+          
+          <!-- 보기 목록 -->
+          <div class="grid grid-cols-1 gap-2">
+            ${q.choices.map((choice, cIdx) => `
+              <label class="flex items-center p-3 rounded-xl border border-gray-200 cursor-pointer hover:bg-gray-50 transition active:scale-[0.99] select-none text-sm sm:text-base">
+                <input type="radio" name="question-${index}" value="${cIdx}" class="mr-3 w-4 h-4 text-emerald-600 focus:ring-emerald-500">
+                <span>${choice}</span>
+              </label>
+            `).join('')}
+          </div>
+
+          <!-- 개별 문제 결과 & 해설 피드백 영역 (기본 숨김) -->
+          <div id="feedback-${index}" class="hidden p-4 rounded-xl text-sm"></div>
+        `;
+        container.appendChild(qBox);
+      });
+    }
+
+    // 퀴즈 결과 점수 계산 및 해설 공개
+    function calculateScore() {
+      let correctCount = 0;
+      let incorrectLogs = []; // 오답 기록용
+
+      quizData.forEach((q, index) => {
+        const selectedRadio = document.querySelector(`input[name="question-${index}"]:checked`);
+        const feedbackDiv = document.getElementById(`feedback-${index}`);
+        const cardDiv = document.getElementById(`q-card-${index}`);
+        
+        feedbackDiv.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'bg-green-50', 'text-green-800');
+
+        // 답을 아직 선택하지 않은 경우 처리
+        if (!selectedRadio) {
+          feedbackDiv.classList.add('bg-yellow-50', 'text-yellow-800', 'block');
+          feedbackDiv.innerHTML = `⚠️ 답을 선택하지 않았습니다! 오답 처리됩니다. 정답은 <strong>${q.choices[q.answer]}</strong> 입니다. <br><span class="text-xs font-semibold mt-1 block">해설: ${q.explanation}</span>`;
+          
+          // 오답 노트용 데이터 추가
+          incorrectLogs.push({
+            title: `❌ 퀴즈 미해결: Q${index + 1} (${q.level})`,
+            content: `질문: ${q.question}\n정답: ${q.choices[q.answer]}\n이유: 시간이 더 필요하거나 공부가 필요해요! 해설 - ${q.explanation}`
+          });
+          return;
+        }
+
+        const userAnswer = parseInt(selectedRadio.value);
+        if (userAnswer === q.answer) {
+          correctCount++;
+          feedbackDiv.classList.add('bg-emerald-50', 'text-emerald-800', 'block');
+          feedbackDiv.innerHTML = `✅ <strong>정답입니다!</strong> 참 잘했어요!<br><span class="text-xs font-semibold mt-1 block">해설: ${q.explanation}</span>`;
+        } else {
+          feedbackDiv.classList.add('bg-red-50', 'text-red-800', 'block');
+          feedbackDiv.innerHTML = `❌ <strong>틀렸습니다!</strong> 아쉬워요.<br>내가 고른 답: <span class="line-through">${q.choices[userAnswer]}</span> / 정답은: <strong>${q.choices[q.answer]}</strong><br><span class="text-xs font-semibold mt-1 block">해설: ${q.explanation}</span>`;
+          
+          // 오답 저장소(오답노트)에 자동으로 추가하기 위한 배열에 기록
+          incorrectLogs.push({
+            title: `❌ 오답 복습: Q${index + 1} (${q.level})`,
+            content: `질문: ${q.question}\n내가 선택한 답: ${q.choices[userAnswer]}\n정답: ${q.choices[q.answer]}\n해설: ${q.explanation}`
+          });
+        }
+      });
+
+      // 점수 계산 (각 문제당 20점)
+      const finalScore = correctCount * 20;
+      document.getElementById('score-display').textContent = `${finalScore} / 100`;
+
+      // 하단 피드백 박스 보이기
+      const resultCard = document.getElementById('quiz-result-card');
+      const resultTitle = document.getElementById('result-title');
+      const resultFeedback = document.getElementById('result-feedback');
+      
+      resultCard.classList.remove('hidden');
+
+      if (finalScore === 100) {
+        resultTitle.textContent = "🎉 만점! 완벽해요! 🎉";
+        resultFeedback.textContent = "와우! 당신은 완벽한 과학 천재입니다. 물질의 구성을 완벽히 마스터했네요!";
+      } else if (finalScore >= 60) {
+        resultTitle.textContent = "👍 훌륭해요! 조금만 더! 👍";
+        resultFeedback.textContent = `아주 우수한 성적(${finalScore}점)이에요! 틀린 문제들은 오답노트에 담아두었으니 복습해 보세요!`;
+      } else {
+        resultTitle.textContent = "🔥 포기하지 마세요! 재도전! 🔥";
+        resultFeedback.textContent = `지금의 실패는 성공의 어머니! (${finalScore}점) 틀린 문제는 오답 노트에 자동 저장되었으니 다시 정독하고 정복해 봐요.`;
+      }
+
+      // 오답 목록이 존재한다면 LocalStorage에 자동 추가
+      if (incorrectLogs.length > 0) {
+        incorrectLogs.forEach(log => {
+          saveAutoMemo(log.title, log.content);
+        });
+      }
+    }
+
+    // 퀴즈 초기화
+    function resetQuiz() {
+      document.getElementById('quiz-result-card').classList.add('hidden');
+      document.getElementById('score-display').textContent = "0 / 100";
+      loadQuiz(); // 새로 퀴즈 렌더링
+    }
+
+
+    /* ====================================
+       4. 탭 3 (오답 노트 / 메모장) 로직
+       ==================================== */
+    // 로컬 스토리지 키값 설정
+    const STORAGE_KEY = "sc_notes_2nd_grade_science";
+
+    // 오답 노트 가져오기
+    function getMemos() {
+      const data = localStorage.getItem(STORAGE_KEY);
+      return data ? JSON.parse(data) : [];
+    }
+
+    // 메모 목록 렌더링
+    function renderMemos() {
+      const memos = getMemos();
+      const listContainer = document.getElementById('memo-list');
+      const placeholder = document.getElementById('no-memo-msg');
+
+      listContainer.innerHTML = '';
+
+      if (memos.length === 0) {
+        listContainer.appendChild(placeholder);
+        placeholder.classList.remove('hidden');
+        return;
+      } else {
+        placeholder.classList.add('hidden');
+      }
+
+      memos.forEach((memo, index) => {
+        const memoDiv = document.createElement('div');
+        // 오답과 수동 메모의 색깔 차별화
+        const isAutoQuiz = memo.title.includes('❌');
+        const cardBgColor = isAutoQuiz ? 'bg-red-50 border-red-200' : 'bg-amber-50 border-amber-200';
+        const badgeColor = isAutoQuiz ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800';
+
+        memoDiv.className = `p-4 rounded-2xl border ${cardBgColor} shadow-sm transition relative group`;
+        memoDiv.innerHTML = `
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="inline-block px-2 py-0.5 text-xs font-bold rounded mb-2 ${badgeColor}">
+                ${isAutoQuiz ? '퀴즈 오답' : '나의 메모'}
+              </span>
+              <h4 class="font-bold text-gray-800 text-base mb-1">${memo.title}</h4>
+              <p class="text-sm text-gray-600 whitespace-pre-line leading-relaxed">${memo.content}</p>
+              <span class="text-[10px] text-gray-400 mt-2 block">${memo.date || '날짜 미상'}</span>
+            </div>
+            <button onclick="deleteMemo(${index})" class="text-gray-400 hover:text-red-500 font-bold text-sm p-1 ml-2 transition">
+              🗑️
+            </button>
+          </div>
+        `;
+        listContainer.appendChild(memoDiv);
+      });
+    }
+
+    // 사용자가 직접 메모 작성 후 저장하기 버튼 클릭 시
+    function addMemo() {
+      const titleInput = document.getElementById('memo-title');
+      const contentInput = document.getElementById('memo-content');
+
+      const title = titleInput.value.trim();
+      const content = contentInput.value.trim();
+
+      if (!title || !content) {
+        alert("제목과 내용을 입력해 주세요!");
+        return;
+      }
+
+      const memos = getMemos();
+      const newMemo = {
+        title: title,
+        content: content,
+        date: new Date().toLocaleString()
+      };
+
+      memos.unshift(newMemo); // 최신 내용을 맨 앞으로 추가
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(memos));
+
+      // 입력란 비우기
+      titleInput.value = '';
+      contentInput.value = '';
+
+      renderMemos();
+    }
+
+    // 퀴즈 채점에서 틀렸을 경우 자동으로 들어가는 오답 노트 함수
+    function saveAutoMemo(title, content) {
+      const memos = getMemos();
+      // 이미 같은 타이틀의 오답이 들어있지 않은지 검사하여 중복 등록 방지
+      const isExist = memos.some(m => m.title === title && m.content.substring(0, 20) === content.substring(0,20));
+      if (isExist) return;
+
+      const newMemo = {
+        title: title,
+        content: content,
+        date: new Date().toLocaleString()
+      };
+
+      memos.unshift(newMemo);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(memos));
+    }
+
+    // 개별 메모 제거
+    function deleteMemo(index) {
+      const memos = getMemos();
+      memos.splice(index, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(memos));
+      renderMemos();
+    }
+
+    // 메모 전체 비우기
+    function clearAllMemos() {
+      if (confirm("정말로 모든 오답과 메모를 삭제하시겠습니까? 다시 되돌릴 수 없습니다.")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderMemos();
+      }
+    }
+
+
+    /* ====================================
+       5. 윈도우 로드 시 최초 실행
+       ==================================== */
+    window.onload = function() {
+      // 퀴즈 데이터 초기 렌더링
+      loadQuiz();
+      // 로컬 스토리지에 저장되어 있던 오답 노트 로드
+      renderMemos();
+    };
+  </script>
+</body>
+</html>
